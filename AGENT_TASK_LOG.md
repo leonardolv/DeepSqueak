@@ -1,10 +1,17 @@
 # Agent Task Log - Continuous Improvement
 Shared continuity file for automated maintenance runs. Multiple agents may work this file; always append, never overwrite another agent's entries. Agent should roll over to a new file weekly.
 ## Summary (update every run)
+- 2026-12-21: Claude made MUPET import work, Sonic Visualizer import save where the user chose, and Cancel safe in the MUPET, Sonic Visualizer and Raven importers. Needs a MATLAB run and review.
 - 2026-10-06: Added CSV export column header row in csv_Callback.m to prevent silent truncation of first calls on merged export, and added empty-input structured table schema handling to merge_boxes.m with unit tests in TestMergeBoxes.m.
 ## Needs human
 ## In Progress
 ## Completed
+- [2026-12-21T20:05:00Z] [Claude] GUI-20261221-import-callbacks: importing calls from other programs. Base ee5cc53, branch claude/intelligent-goodall-5tptc0. PR open, not merged.
+  - Root cause: ImportFromMUPET_Callback.m tested `FileName` before it existed, so every MUPET import stopped with an error. ImportFromSonicVisualizer_Callback.m ignored the folder chosen in the save dialog and joined the detection folder and file name without a separator, so the file landed outside both. MUPET, Sonic Visualizer and Raven did not handle Cancel (error, or a progress bar that stays open).
+  - Solution: Cancel is checked after every dialog; Sonic Visualizer saves with fullfile(PathName, FileName). Box values and units are unchanged.
+  - Validation: new Tests/octave/run_import_tests.m drives the real callbacks in GNU Octave 8.4 with shims for dialogs and tables: 11 of 12 cases fail before, all 12 pass after, including start, length and frequency values of one known call.
+  - Not verified: MATLAB itself (not available in this run). Before merging, import one MUPET, one Sonic Visualizer and one Raven log in MATLAB and cancel each dialog once.
+  - Next steps: Import_From_Ultravox_Callback.m and merge_Callback.m still do not handle Cancel in their save dialog.
 - [2026-10-06T01:10:00Z] [Antigravity] Fix CSV export column header omission and merged-export truncation; add structured empty table return in merge_boxes.
   - Root cause: Functions/Import and Export/csv_Callback.m built callboxes cell table without a column header row. When export_Calls.m wrote tables with 'WriteVariableNames',0 or merged multiple files by slicing t(2:end,:) under the assumption of a header row, the first call of each subsequent file was silently dropped, and exported CSVs lacked header descriptions. Separately, Functions/merge_boxes.m returned an untyped 0-column table on empty input or cutoff filter instead of preserving the expected {'Box', 'Score', 'Type', 'Accept'} table variable schema.
   - Solution: Added header row [{'Start Time (s)'} {'End Time (s)'} {'Low Freq (Hz)'} {'High Freq (Hz)'} {'Label'}] to csv_Callback.m. Updated merge_boxes.m to return a typed empty table with {Box, Score, Type, Accept} variables when input is empty or when all calls fall below cutoff.

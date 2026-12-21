@@ -3,6 +3,7 @@ function ImportFromSonicVisualizer_Callback(hObject, eventdata, handles)
 HZ_IN_KHZ = 1000;
 
 [svname, svpath] = uigetfile('*.csv','Select Sonic visualizer box layer');
+if isequal(svname, 0); return; end
 sv_table = readtable([svpath svname],'Delimiter', ',');
 
 [audioname, audiopath] = uigetfile({
@@ -16,6 +17,7 @@ sv_table = readtable([svpath svname],'Delimiter', ',');
     '*.mp3', 'MP3 (it''s probably a bad idea to record in MP3'
     '*.m4a;*.mp4' 'MPEG-4 AAC'
     }, ['Select Audio File for ' svname],handles.data.settings.audiofolder);
+if isequal(audioname, 0); return; end
 
 
 Calls  = cell2table(cell(0,6), 'VariableNames', {'Box', 'Score', 'Accept', 'Type', 'Power', 'Tag'});
@@ -46,7 +48,7 @@ audiodata = audioinfo(fullfile(audiopath, audioname));
 % FileName = [audio_file_name, datestr(datetime('now'),'mmm-dd-yyyy hh_MM AM'), ' ',box_file_name, '.mat'];
 % FilePath = [handles.data.settings.detectionfolder, FileName];
 [FileName, PathName] = uiputfile(fullfile(handles.data.settings.detectionfolder, [box_file_name '.mat']),'Save Call File');
-FilePath = [handles.data.settings.detectionfolder, FileName];
-save(FilePath,'Calls','audiodata','-v7.3');
+if isequal(FileName, 0); close(hc); return; end
+save(fullfile(PathName, FileName),'Calls','audiodata','-v7.3');
 close(hc);
 update_folders(hObject, eventdata, handles);

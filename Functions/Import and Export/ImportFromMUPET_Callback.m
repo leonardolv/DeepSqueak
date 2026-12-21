@@ -1,6 +1,7 @@
 function ImportFromMUPET_Callback(hObject, eventdata, handles)
 
 [mupetname, mupetpath] = uigetfile('*.csv','Select MUPET Log');
+if isequal(mupetname, 0); return; end
 MUPET = readtable([mupetpath mupetname]);
 
 [audioname, audiopath] = uigetfile({
@@ -14,9 +15,7 @@ MUPET = readtable([mupetpath mupetname]);
     '*.mp3', 'MP3 (it''s probably a bad idea to record in MP3'
     '*.m4a;*.mp4' 'MPEG-4 AAC'
     }, ['Select Audio File for ' mupetname], handles.data.settings.audiofolder);
-if FileName == 0
-    return
-end
+if isequal(audioname, 0); return; end
 audiodata = audioinfo([audiopath audioname]);
 
 Calls = struct('Box',struct,'Score',struct,'Accept',struct,'Type',struct,'Power',struct);
@@ -32,6 +31,7 @@ end
 Calls = struct2table(Calls);
 [~, name] = fileparts(mupetname);
 [FileName, PathName] = uiputfile(fullfile(handles.data.settings.detectionfolder, [name '.mat']),'Save Call File');
+if isequal(FileName, 0); close(hc); return; end
 save([PathName, FileName],'Calls', 'audiodata', '-v7.3');
 close(hc);
 update_folders(hObject, eventdata, handles);

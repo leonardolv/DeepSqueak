@@ -5,6 +5,7 @@ function import_raven_Callback(hObject, eventdata, handles)
 
 %% Get the files
 [ravenname,ravenpath] = uigetfile([handles.data.squeakfolder '/*.txt'],'Select Raven Log');
+if isequal(ravenname, 0); return; end
 ravenTable = readtable([ravenpath ravenname], 'Delimiter', 'tab');
 [audioname, audiopath] = uigetfile({
     '*.wav;*.ogg;*.flac;*.UVD;*.au;*.aiff;*.aif;*.aifc;*.mp3;*.m4a;*.mp4' 'Audio File'
@@ -17,6 +18,7 @@ ravenTable = readtable([ravenpath ravenname], 'Delimiter', 'tab');
     '*.mp3', 'MP3 (it''s probably a bad idea to record in MP3'
     '*.m4a;*.mp4' 'MPEG-4 AAC'
     }, 'Select Audio File',handles.data.settings.audiofolder);
+if isequal(audioname, 0); return; end
 
 audiodata = audioinfo([audiopath audioname]);
 if audiodata.NumChannels > 1
@@ -51,6 +53,7 @@ Calls = table(Box,Score,Accept,Type,Power,'VariableNames',{'Box','Score','Accept
 
 [~ ,name] = fileparts(audioname);
 [FileName, PathName] = uiputfile(fullfile(handles.data.settings.detectionfolder, [name '.mat']),'Save Call File');
+if isequal(FileName, 0); close(hc); return; end
 save([PathName,FileName],'Calls', 'audiodata','-v7.3');
 close(hc);
 update_folders(hObject, eventdata, handles);
