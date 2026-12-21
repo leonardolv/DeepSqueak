@@ -9,9 +9,18 @@ rate = data.settings.playback_rate;
 if ~isnumeric(rate) || ~isscalar(rate) || ~isreal(rate) || ~isfinite(rate) || rate <= 0
     error('DeepSqueak:InvalidPlaybackRate', 'Set a finite, positive playback rate, for example 0.05.');
 end
-% resample requires integer numerator and denominator values.
-playbackRate = round(data.audiodata.SampleRate * rate);
+% Approximate the ratio using small integer factors instead of rounding
+% the effective sample rate (which can create very large coprime factors).
+playbackRate = data.audiodata.SampleRate * rate;
 if ~isfinite(playbackRate) || playbackRate < 1
+    error('DeepSqueak:InvalidPlaybackRate', 'Playback rate is outside the usable audio sample-rate range.');
+end
+ratio = 192000 / playbackRate;
+[p, q] = rat(ratio, ratio * 1e-6);
+if p < 1 || q < 1 || p*q >= 2^31
+    [p, q] = rat(ratio, ratio * 1e-4);
+end
+if p < 1 || q < 1 || p*q >= 2^31
     error('DeepSqueak:InvalidPlaybackRate', 'Playback rate is outside the usable audio sample-rate range.');
 end
 box = data.calls.Box(data.currentcall,:);
@@ -19,7 +28,7 @@ audio = data.AudioSamples(box(1), box(1) + box(3));
 if isempty(audio)
     error('DeepSqueak:NoCallAudio', 'The selected call contains no audio samples.');
 end
-audio = resample(audio(:), 192000, playbackRate);
+audio = resample(audio(:), p, q);
 audio = audio - mean(audio);
 % Fade both ends without indexing beyond a short call or overlapping fades.
 fadeCount = min(1000, floor(numel(audio)/2));
