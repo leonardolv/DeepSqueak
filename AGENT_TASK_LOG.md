@@ -1,12 +1,14 @@
 # Agent Task Log - Continuous Improvement
 Shared continuity file for automated maintenance runs. Multiple agents may work this file; always append, never overwrite another agent's entries. Agent should roll over to a new file weekly.
 ## Summary (update every run)
+- Draft: prevent review shortcuts and playback from acting on a hidden/invalid call; clear stale review details. Focused MATLAB CI pending.
 - 2026-12-21: Claude made MUPET import work, Sonic Visualizer import save where the user chose, and Cancel safe in the MUPET, Sonic Visualizer and Raven importers. Needs a MATLAB run and review.
 - 2026-12-22: A merged export no longer deletes the separate exports of an earlier run (export_Calls.m). Needs a check in MATLAB before merge.
 - Draft: guarded call playback, bounded fades for short calls, validated playback rate, added bundled-example guide and focused MATLAB regression tests.
 - 2026-10-06: Added CSV export column header row in csv_Callback.m to prevent silent truncation of first calls on merged export, and added empty-input structured table schema handling to merge_boxes.m with unit tests in TestMergeBoxes.m.
 ## Needs human
 ## In Progress
+- [2026-12-22T22:43:00Z] [Codex] GUI-review-selection: base 1bf1a1e, branch fix/visible-call-review. Guard actual GUIDE callbacks A/R/Delete/label/Play, preserve navigation, clear stale details and highlight, synthetic 250 kHz MATLAB regression (redraw shim for successful edit). No DSP/schema changes; exact MATLAB CI pending. README updated; no local MATLAB.
 ## Completed
 - [2026-12-21T20:05:00Z] [Claude] GUI-20261221-import-callbacks: importing calls from other programs. Base ee5cc53, branch claude/intelligent-goodall-5tptc0. PR open, not merged.
   - Root cause: ImportFromMUPET_Callback.m tested `FileName` before it existed, so every MUPET import stopped with an error. ImportFromSonicVisualizer_Callback.m ignored the folder chosen in the save dialog and joined the detection folder and file name without a separator, so the file landed outside both. MUPET, Sonic Visualizer and Raven did not handle Cancel (error, or a progress bar that stays open).

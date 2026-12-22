@@ -6,6 +6,11 @@ on:
     paths:
       - DeepSqueak.m
       - Functions/prepareCallPlayback.m
+      - Functions/isReviewCallSelected.m
+      - Functions/update_focus_display.m
+      - Functions/render_call_boxes.m
+      - Functions/callBoxDeleteCallback.m
+      - Tests/TestReviewSelection.m
       - Tests/TestPrepareCallPlayback.m
       - .github/workflows/playback-checks.yml
 permissions:
@@ -22,4 +27,4 @@ jobs:
           products: Signal_Processing_Toolbox
       - uses: matlab-actions/run-command@v2
         with:
-          command: addpath('Functions'); results = runtests('Tests/TestPrepareCallPlayback.m'); disp(results); assertSuccess(results)
+          command: addpath(pwd); addpath('Functions'); results = runtests({'Tests/TestPrepareCallPlayback.m','Tests/TestReviewSelection.m'}); disp(results); assertSuccess(results)

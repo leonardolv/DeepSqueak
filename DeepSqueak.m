@@ -247,6 +247,7 @@ varargout{1} = handles.output;
 % --- Executes on button press in PlayCall.
 function PlayCall_Callback(hObject, eventdata, handles)
 % Prepare only the currently selected call. Both Play and P use this path.
+if ~reviewActionAllowed(handles); return; end
 try
     audio = prepareCallPlayback(handles.data);
     soundsc(audio,192000);
@@ -307,12 +308,14 @@ end
 
 % --- Executes on button press in AcceptCall.
 function AcceptCall_Callback(hObject, eventdata, handles)
+if ~reviewActionAllowed(handles); return; end
 handles.data.calls.Accept(handles.data.currentcall) = true;
 handles.update_position_axes = 1;
 NextCall_Callback(hObject, eventdata, handles)
 
 % --- Executes on button press in RejectCall.
 function RejectCall_Callback(hObject, eventdata, handles)
+if ~reviewActionAllowed(handles); return; end
 handles.data.calls.Accept(handles.data.currentcall) = false;
 handles.update_position_axes = 1;
 NextCall_Callback(hObject, eventdata, handles)
@@ -379,7 +382,8 @@ switch eventdata.Character
         RejectCall_Callback(hObject, eventdata, handles)
     case 'd'
         rectangle_Callback(hObject, eventdata, handles)
-    case 127 % Delete key
+    case {127, char(127)} % Delete key
+        if ~reviewActionAllowed(handles); return; end
         handles.data.calls(handles.data.currentcall,:) = [];
         SortCalls(hObject, [], handles, 'time', 0, handles.data.currentcall - 1);
     case 30 % char(30) is up arrow key
@@ -389,6 +393,7 @@ switch eventdata.Character
     case 32 % 'space'
         forwardButton_Callback(hObject, eventdata, handles);
     case handles.data.labelShortcuts
+        if ~reviewActionAllowed(handles); return; end
         %% Update the call labels
         % Index of the shortcut
         idx = contains(handles.data.labelShortcuts, eventdata.Character);
@@ -396,6 +401,16 @@ switch eventdata.Character
         update_fig(hObject, eventdata, handles);
 end
 % drawnow
+
+function allowed = reviewActionAllowed(handles)
+allowed = isReviewCallSelected(handles.data);
+if ~allowed
+    if isfield(handles, 'status') && isgraphics(handles.status)
+        set(handles.status, 'String', 'Select a call in the focus view', 'ForegroundColor', [1 1 1]);
+    end
+    warning('DeepSqueak:NoReviewSelection', ...
+        'No selected call in the focus window. Click a call or use Q/E to select one before editing.');
+end
 
 function figure1_KeyPressFcn(hObject, eventdata, handles)
 

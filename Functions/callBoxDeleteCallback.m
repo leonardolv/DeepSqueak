@@ -14,8 +14,9 @@ switch  evt.SelectionType
         handles.data.calls(clicked_tag,:) = [];
         SortCalls(hObject, [], handles, 'time', 0, clicked_tag - 1);
     case 'left' % Make it the current call if left clicked
-        if clicked_tag ~= handles.data.currentcall
+        if clicked_tag ~= handles.data.currentcall || ~handles.data.current_call_valid
             handles.data.currentcall = clicked_tag;
+            handles.data.current_call_valid = true;
             update_fig(hObject, [], handles)
         end
     case {'ctrl', 'double'}
