@@ -1,5 +1,13 @@
 ﻿# DeepSqueak v3: Using Machine Vision to Accelerate Bioacoustics Research
 
+## About this fork
+
+This is Leonardo Lara-Valderrábano's fork of [DeepSqueak](https://github.com/DrCoffey/DeepSqueak), a MATLAB application for ultrasonic vocalization (USV) detection, review and analysis. Leonardo is a named contributor in the upstream project copyright; the original developers, [publication](https://www.nature.com/articles/s41386-018-0303-6) and [BSD 3-Clause license](LICENSE) remain credited here. This fork is based on v3 and is not a claim to the latest upstream release.
+
+**Start here:** follow the [bundled mouse and rat example walkthrough](#try-the-bundled-example) below to review existing detections, listen to slowed calls and practise manual curation on a copy of the detection file.
+
+**Verified workflow:** the fork's [short-call playback safeguards](https://github.com/leonardolv/DeepSqueak/pull/2) passed all six focused [MATLAB R2024b + Signal Processing Toolbox regression tests](https://github.com/leonardolv/DeepSqueak/actions/runs/50884570764), using synthetic audio. These checks cover playback preparation, selection and rate validation, and do not establish detector accuracy, physical audio playback or full interactive desktop compatibility.
+
 [![Version](https://camo.githubusercontent.com/2c8911863c44b5f1bde8f97aae78bb31142c56d5b238adafb7ff906792166e42/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f56657273696f6e2d332e302d73756363657373)](https://camo.githubusercontent.com/2c8911863c44b5f1bde8f97aae78bb31142c56d5b238adafb7ff906792166e42/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f56657273696f6e2d332e302d73756363657373)
 [![Manuscript](https://camo.githubusercontent.com/6306d37523298ae46d57fa6b2a51830975025ecb7237c361f0afcf14b0e41da9/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4d616e757363726970742d4e6575726f7068737963686f706861726d61636f6c6f67792d626c7565)](https://www.nature.com/articles/s41386-018-0303-6)
 [![Help](https://camo.githubusercontent.com/4c09aea8c46ebc86eb9b983e486c4eacc8b6f26bfc17817649866637d5a1cb23/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f48656c702d57696b692d626c756576696f6c6574)](https://github.com/DrCoffey/DeepSqueak/wiki)
