@@ -1,10 +1,17 @@
 # Agent Task Log - Continuous Improvement
 Shared continuity file for automated maintenance runs. Multiple agents may work this file; always append, never overwrite another agent's entries. Agent should roll over to a new file weekly.
 ## Summary (update every run)
+- 2026-12-22: A merged export no longer deletes the separate exports of an earlier run (export_Calls.m). Needs a check in MATLAB before merge.
 - 2026-10-06: Added CSV export column header row in csv_Callback.m to prevent silent truncation of first calls on merged export, and added empty-input structured table schema handling to merge_boxes.m with unit tests in TestMergeBoxes.m.
 ## Needs human
 ## In Progress
 ## Completed
+- [2026-12-22T00:57:00Z] [Claude] GUI-20261222-merged-export: a merged export deleted the separate export files of an earlier run.
+  - Root cause: export_Calls.m deleted "<detection file><postfix>" for every selected file before looking at the merge answer. With "Merge" = Yes those files are never written again, so an earlier separate export in the same folder was lost without a message.
+  - Solution: the delete now happens only when the separate file is about to be written. Rows, columns and values are unchanged.
+  - Files changed: Functions/Import and Export/export_Calls.m, Tests/octave/run_export_tests.m, Tests/octave/export_shims/.
+  - Verification: GNU Octave 8.4 with stand-ins for dialogs and writetable, 1 of 3 tests failed before and 3 of 3 pass after. Not run in MATLAB, not run with a real detection file.
+  - Next steps: in MATLAB, export two files separately, export them again merged to the same folder, and check that all three outputs exist.
 - [2026-10-06T01:10:00Z] [Antigravity] Fix CSV export column header omission and merged-export truncation; add structured empty table return in merge_boxes.
   - Root cause: Functions/Import and Export/csv_Callback.m built callboxes cell table without a column header row. When export_Calls.m wrote tables with 'WriteVariableNames',0 or merged multiple files by slicing t(2:end,:) under the assumption of a header row, the first call of each subsequent file was silently dropped, and exported CSVs lacked header descriptions. Separately, Functions/merge_boxes.m returned an untyped 0-column table on empty input or cutoff filter instead of preserving the expected {'Box', 'Score', 'Type', 'Accept'} table variable schema.
   - Solution: Added header row [{'Start Time (s)'} {'End Time (s)'} {'Low Freq (Hz)'} {'High Freq (Hz)'} {'Label'}] to csv_Callback.m. Updated merge_boxes.m to return a typed empty table with {Box, Score, Type, Accept} variables when input is empty or when all calls fall below cutoff.
