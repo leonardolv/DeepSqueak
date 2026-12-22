@@ -246,20 +246,13 @@ varargout{1} = handles.output;
 
 % --- Executes on button press in PlayCall.
 function PlayCall_Callback(hObject, eventdata, handles)
-% Play the sound within the boxs
-audio = handles.data.AudioSamples(...
-    handles.data.calls.Box(handles.data.currentcall, 1),...
-    handles.data.calls.Box(handles.data.currentcall, 1) + handles.data.calls.Box(handles.data.currentcall, 3));
-playbackRate = handles.data.audiodata.SampleRate * handles.data.settings.playback_rate; % set playback rate
-audio = resample(audio, 192000, playbackRate);
-audio = audio - mean(audio);
-% Use a window funtion to smooth the beginning and end to remove clicks
-w = hamming(2000);
-audio(1:1000) = audio(1:1000) .* w(1:1000);
-audio(end-999:end) = audio(end-999:end) .* w(1001:2000);
-% Bandpass Filter
-% audio = bandpass(audio,[handles.data.calls.Box(handles.data.currentcall, 2), handles.data.calls.Box(handles.data.currentcall, 2) + handles.data.calls.Box(handles.data.currentcall, 4)] * 1000,handles.data.audiodata.SampleRate);
-soundsc(audio,192000);
+% Prepare only the currently selected call. Both Play and P use this path.
+try
+    audio = prepareCallPlayback(handles.data);
+    soundsc(audio,192000);
+catch err
+    errordlg(err.message, 'Cannot play call');
+end
 
 
 % --- Executes on button press in NextCall.
@@ -549,20 +542,21 @@ guidata(hObject, handles);
 
 % --------------------------------------------------------------------
 function Change_Playback_Rate_Callback(hObject, eventdata, handles)
-prompt = {'Playback Rate: (default = 0.0.5)'};
+prompt = {'Playback rate (positive number, default = 0.05)'};
 dlg_title = 'Change Playback Rate';
 num_lines=1; options.Resize='off'; options.WindowStyle='modal'; options.Interpreter='tex';
 defaultans = {num2str(handles.data.settings.playback_rate)};
 rate = inputdlg(prompt,dlg_title,num_lines,defaultans);
 if isempty(rate); return; end
 
-[newrate,~,errmsg] = sscanf(rate{1},'%f',1);
-disp(errmsg);
-if ~isempty(newrate)
-    handles.data.settings.playback_rate = newrate;
-    handles.data.saveSettings();
-    update_folders(hObject, eventdata, handles);
+newrate = str2double(rate{1});
+if ~isreal(newrate) || ~isfinite(newrate) || newrate <= 0
+    errordlg('Enter a finite, positive playback rate, for example 0.05.', 'Invalid playback rate');
+    return
 end
+handles.data.settings.playback_rate = newrate;
+handles.data.saveSettings();
+update_folders(hObject, eventdata, handles);
 guidata(hObject, handles);
 
 
