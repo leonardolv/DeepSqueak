@@ -21,6 +21,14 @@ Follow](https://camo.githubusercontent.com/51e14ceb3b49e0fb9965a09148568d11ec4ba
 -   Contour Invarient Clustering With Variational Auto Encoders
 -   Brand New Clustering GUI
 
+**Importing calls from MUPET, Sonic Visualizer or Raven**
+
+1.  Choose the log file, then the audio file it was made from.
+2.  Choose a name and folder in "Save Call File". Example: `log.csv` with `rec.wav` saved as `log.mat` in your detection folder.
+3.  The new file appears in the detection file list. If you saved it somewhere else, select that folder as the detection folder.
+
+Cancel in any of the three dialogs stops the import and writes nothing; start the import again to retry.
+
 ## Try the bundled example
 
 1. Open the repository folder in MATLAB R2020b or later and run `DeepSqueak`. Install the required toolboxes; see the upstream [documentation](https://github.com/DrCoffey/DeepSqueak/wiki).
