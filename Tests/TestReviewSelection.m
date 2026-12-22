@@ -1,6 +1,7 @@
 classdef TestReviewSelection < matlab.unittest.TestCase
     properties
         Data
+        CallbackFigure
     end
     methods(TestMethodSetup)
         function prepareCalls(testCase)
@@ -17,6 +18,8 @@ classdef TestReviewSelection < matlab.unittest.TestCase
                 'VariableNames', {'Box','Score','Type','Accept'});
             data.focusCenter = 0.125;
             testCase.Data = data;
+            testCase.CallbackFigure = figure('Visible', 'off');
+            testCase.addTeardown(@() close(testCase.CallbackFigure));
         end
     end
     methods(Test)
@@ -45,15 +48,16 @@ classdef TestReviewSelection < matlab.unittest.TestCase
             data.focusCenter = 0.85;
             before = data.calls;
             handles = struct('data', data);
+            guidata(testCase.CallbackFigure, handles);
             % Dispatch the actual GUIDE callbacks, not a duplicate guard.
             for callback = {'AcceptCall_Callback','RejectCall_Callback','PlayCall_Callback'}
-                testCase.verifyWarning(@() DeepSqueak(callback{1}, [], [], handles), ...
+                testCase.verifyWarning(@() DeepSqueak(callback{1}, testCase.CallbackFigure, [], handles), ...
                     'DeepSqueak:NoReviewSelection');
                 testCase.verifyEqual(data.calls, before);
             end
             for key = {'a','r','1',char(127),'p'}
                 event = struct('Character', key{1});
-                testCase.verifyWarning(@() DeepSqueak('figure1_WindowKeyPressFcn', [], event, handles), ...
+                testCase.verifyWarning(@() DeepSqueak('figure1_WindowKeyPressFcn', testCase.CallbackFigure, event, handles), ...
                     'DeepSqueak:NoReviewSelection');
                 testCase.verifyEqual(data.calls, before);
             end
@@ -63,9 +67,10 @@ classdef TestReviewSelection < matlab.unittest.TestCase
             data.calls = data.calls([],:);
             before = data.calls;
             handles = struct('data', data);
-            testCase.verifyWarning(@() DeepSqueak('AcceptCall_Callback', [], [], handles), ...
+            guidata(testCase.CallbackFigure, handles);
+            testCase.verifyWarning(@() DeepSqueak('AcceptCall_Callback', testCase.CallbackFigure, [], handles), ...
                 'DeepSqueak:NoReviewSelection');
-            testCase.verifyWarning(@() DeepSqueak('figure1_WindowKeyPressFcn', [], ...
+            testCase.verifyWarning(@() DeepSqueak('figure1_WindowKeyPressFcn', testCase.CallbackFigure, ...
                 struct('Character', char(127)), handles), 'DeepSqueak:NoReviewSelection');
             testCase.verifyEqual(data.calls, before);
         end
@@ -82,9 +87,10 @@ classdef TestReviewSelection < matlab.unittest.TestCase
             clear update_fig
             testCase.addTeardown(@() clearUpdateFig());
             handles = struct('data', data);
-            DeepSqueak('RejectCall_Callback', [], [], handles);
+            guidata(testCase.CallbackFigure, handles);
+            DeepSqueak('RejectCall_Callback', testCase.CallbackFigure, [], handles);
             testCase.verifyEqual(data.calls.Accept, [false;false]);
-            DeepSqueak('AcceptCall_Callback', [], [], handles);
+            DeepSqueak('AcceptCall_Callback', testCase.CallbackFigure, [], handles);
             testCase.verifyEqual(data.calls.Accept, [false;true]);
             testCase.verifyEqual(data.currentcall, 2);
         end
