@@ -15,9 +15,14 @@ set(handles.focusWindow,...
 %minutes:seconds.milliseconds
 set_tick_timestamps(handles.focusWindow, true);
 
-% Don't update the call info the there aren't any calls in the page view
-if isempty(handles.data.calls) || ~any(handles.data.calls.Box(handles.data.currentcall,1) > ti_f(1) &...
+% Never retain details for a call that is no longer visible in the focus.
+if ~isReviewCallSelected(handles.data)
+    handles = clearReviewDetails(handles, 'No selected call');
+    return
+end
+if isempty(ti_f) || ~any(handles.data.calls.Box(handles.data.currentcall,1) > ti_f(1) &...
         sum(handles.data.calls.Box(handles.data.currentcall,[1,3]),2) < ti_f(end))
+    handles = clearReviewDetails(handles, 'Call partly outside focus');
     return
 end
 
@@ -67,3 +72,15 @@ z = zeros(size(x));
 set(handles.waveformWindow, 'XLim', [x(1), x(end)]);
 end
 
+
+
+function handles = clearReviewDetails(handles, message)
+set(handles.Ccalls, 'String', message);
+set(handles.status, 'String', 'Select a call in the focus view', 'ForegroundColor', [1 1 1]);
+for field = {'score','text19','freq','slope','duration','sinuosity','powertext','tonalitytext'}
+    set(handles.(field{1}), 'String', '');
+end
+set(handles.ContourScatter, 'XData', [], 'YData', []);
+set(handles.ContourLine, 'XData', [], 'YData', []);
+set(handles.Waveform, 'XData', [], 'YData', []);
+end

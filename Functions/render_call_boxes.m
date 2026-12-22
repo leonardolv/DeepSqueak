@@ -37,7 +37,7 @@ for box_number = 1:length(calls_in_page)
     if handles.data.calls.Accept(calls_in_page(box_number))
         box_color = [0 1 0];
     end
-    if calls_in_page(box_number) == handles.data.currentcall
+    if calls_in_page(box_number) == handles.data.currentcall && isReviewCallSelected(handles.data)
         line_width = 2;
     end
     
