@@ -39,10 +39,6 @@ for j = 1:length(fname) % Do this for each file
     t = loop_function(Calls,hc,includereject,['Exporting calls from file ' num2str(j) ' of ' num2str(length(fname))],handles,currentfile, audioReader);
 
 
-    outputName = fullfile(PathName,[FileName file_postfix]);
-    if exist(outputName, 'file')==2
-        delete(outputName);
-    end
     if strcmp(merge_exported,'Yes')
         %Skip the header of all files except the first
         if ~isempty(t_merged)
@@ -50,6 +46,11 @@ for j = 1:length(fname) % Do this for each file
         end
         t_merged = [t_merged; t];
     else
+        % Only here: a merged export must not delete the separate files of an earlier export
+        outputName = fullfile(PathName,[FileName file_postfix]);
+        if exist(outputName, 'file')==2
+            delete(outputName);
+        end
         writetable(t,outputName,'WriteVariableNames',0');
     end
 end
