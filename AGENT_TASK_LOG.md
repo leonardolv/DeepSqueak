@@ -5,9 +5,9 @@ Shared continuity file for automated maintenance runs. Multiple agents may work 
 - 2026-12-22: A merged export no longer deletes the separate exports of an earlier run (export_Calls.m). Needs a check in MATLAB before merge.
 - Draft: guarded call playback, bounded fades for short calls, validated playback rate, added bundled-example guide and focused MATLAB regression tests.
 - 2026-10-06: Added CSV export column header row in csv_Callback.m to prevent silent truncation of first calls on merged export, and added empty-input structured table schema handling to merge_boxes.m with unit tests in TestMergeBoxes.m.
+- 2026-12-22: Draft fork introduction identifies upstream attribution, first-use examples and exact playback checks without overstating verification.
 ## Needs human
 ## In Progress
-- [2026-12-22T23:44:00Z] [Codex] DOC-fork-introduction: base 1bf1a1e, branch docs/fork-first-impression. Clarify fork scope and verified playback evidence, preserving attribution and all upstream text.
 ## Completed
 - [2026-12-21T20:05:00Z] [Claude] GUI-20261221-import-callbacks: importing calls from other programs. Base ee5cc53, branch claude/intelligent-goodall-5tptc0. PR open, not merged.
   - Root cause: ImportFromMUPET_Callback.m tested `FileName` before it existed, so every MUPET import stopped with an error. ImportFromSonicVisualizer_Callback.m ignored the folder chosen in the save dialog and joined the detection folder and file name without a separator, so the file landed outside both. MUPET, Sonic Visualizer and Raven did not handle Cancel (error, or a progress bar that stays open).
@@ -27,6 +27,7 @@ Shared continuity file for automated maintenance runs. Multiple agents may work 
   - Files changed: Functions/Import and Export/csv_Callback.m, Functions/merge_boxes.m, Tests/TestMergeBoxes.m.
   - Next steps: Expand automated test coverage for import and export callbacks.
 - [Codex] Guarded the Play/P callback from empty/stale selection and short-call indexing errors. Added prepareCallPlayback.m, TestPrepareCallPlayback.m, a focused MATLAB CI job, and README example walkthrough. Verify MATLAB workflow and physical audio playback before merge. No upstream change.
+- [2026-12-22T23:45:00Z] [Codex] DOC-fork-introduction: added README.md introduction for the v3-based fork, linked upstream credit and BSD license, existing bundled example and merged PR #2 with exact six-test MATLAB R2024b run. Confirmed upstream copyright and LICENSE, preserved original README including all citations and attribution. New documentation links and local heading checked; no application behavior changed or new scientific validation claimed. Next step: review README alongside #6 (different README paragraph); no merge or release.
 ## Backlog
 ## Decisions and reasons
 - Retain 'WriteVariableNames',0 compatibility in export_Calls.m while supplying explicit row 1 headers in csv_Callback.m matching the pattern in excel_Callback.m.
