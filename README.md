@@ -21,4 +21,11 @@ Follow](https://camo.githubusercontent.com/51e14ceb3b49e0fb9965a09148568d11ec4ba
 -   Contour Invarient Clustering With Variational Auto Encoders
 -   Brand New Clustering GUI
 
+## Try the bundled example
+
+1. Open the repository folder in MATLAB R2020b or later and run `DeepSqueak`. Install the required toolboxes; see the upstream [documentation](https://github.com/DrCoffey/DeepSqueak/wiki).
+2. The default `Audio/` and `Detections/` folders contain matching mouse and rat examples. If you have changed the folder settings, select those folders again from the File menu.
+3. Choose an example in **Detected Call Files** and press **Load Calls**. If prompted to locate its audio, choose the matching species recording in `Audio/`.
+4. Select a call. Use Play (or **P**) to listen. The default playback rate of 0.05 slows ultrasonic calls down; playback does not modify the recording. Use **E** and **Q** to navigate calls and **A** / **R** to accept or reject them. To practise editing or saving, copy the example detection file to a separate working folder first.
+
 Copyright © 2021 by Ruby Marx, Kevin Coffey, Robert Ciszek, & Leonardo Lara-Valderrábano All Rights Reserved.
