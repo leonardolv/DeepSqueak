@@ -27,4 +27,4 @@ jobs:
           products: Signal_Processing_Toolbox
       - uses: matlab-actions/run-command@v2
         with:
-          command: addpath('Functions'); results = runtests({'Tests/TestPrepareCallPlayback.m','Tests/TestReviewSelection.m'}); disp(results); assertSuccess(results)
+          command: addpath(pwd); addpath('Functions'); results = runtests({'Tests/TestPrepareCallPlayback.m','Tests/TestReviewSelection.m'}); disp(results); assertSuccess(results)

@@ -76,7 +76,12 @@ end
 
 function handles = clearReviewDetails(handles, message)
 set(handles.Ccalls, 'String', message);
-set(handles.status, 'String', 'Select a call in the focus view', 'ForegroundColor', [1 1 1]);
+if strcmp(message, 'No selected call')
+    hint = 'Select a call in the focus view';
+else
+    hint = 'Move focus to show call details';
+end
+set(handles.status, 'String', hint, 'ForegroundColor', [1 1 1]);
 for field = {'score','text19','freq','slope','duration','sinuosity','powertext','tonalitytext'}
     set(handles.(field{1}), 'String', '');
 end
