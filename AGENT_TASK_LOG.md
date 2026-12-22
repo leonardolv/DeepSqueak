@@ -7,6 +7,7 @@ Shared continuity file for automated maintenance runs. Multiple agents may work 
 - 2026-10-06: Added CSV export column header row in csv_Callback.m to prevent silent truncation of first calls on merged export, and added empty-input structured table schema handling to merge_boxes.m with unit tests in TestMergeBoxes.m.
 ## Needs human
 ## In Progress
+- [2026-12-22T23:44:00Z] [Codex] DOC-fork-introduction: base 1bf1a1e, branch docs/fork-first-impression. Clarify fork scope and verified playback evidence, preserving attribution and all upstream text.
 ## Completed
 - [2026-12-21T20:05:00Z] [Claude] GUI-20261221-import-callbacks: importing calls from other programs. Base ee5cc53, branch claude/intelligent-goodall-5tptc0. PR open, not merged.
   - Root cause: ImportFromMUPET_Callback.m tested `FileName` before it existed, so every MUPET import stopped with an error. ImportFromSonicVisualizer_Callback.m ignored the folder chosen in the save dialog and joined the detection folder and file name without a separator, so the file landed outside both. MUPET, Sonic Visualizer and Raven did not handle Cancel (error, or a progress bar that stays open).
