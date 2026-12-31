@@ -9,8 +9,11 @@ Shared continuity file for automated maintenance runs. Multiple agents may work 
 - 2026-12-22: Draft fork introduction identifies upstream attribution, first-use examples and exact playback checks without overstating verification.
 ## Needs human
 ## In Progress
-- [2026-12-22T22:43:00Z] [Codex] GUI-review-selection: base 1bf1a1e, branch fix/visible-call-review. Guard actual GUIDE callbacks A/R/Delete/label/Play, preserve navigation, clear stale details and highlight, synthetic 250 kHz MATLAB regression (redraw shim for successful edit). No DSP/schema changes; exact MATLAB CI pending. README updated; no local MATLAB.
+
 ## Completed
+
+- [2026-12-22T22:43:00Z] [Codex] GUI-review-selection: base 1bf1a1e, branch fix/visible-call-review. Guard actual GUIDE callbacks A/R/Delete/label/Play, preserve navigation, clear stale details and highlight, synthetic 250 kHz MATLAB regression (redraw shim for successful edit). No DSP/schema changes; exact MATLAB CI pending. README updated; no local MATLAB.
+  [Reconciled 2026-12-31 by Claude: PR #6 merged]
 - [2026-12-21T20:05:00Z] [Claude] GUI-20261221-import-callbacks: importing calls from other programs. Base ee5cc53, branch claude/intelligent-goodall-5tptc0. PR open, not merged.
   - Root cause: ImportFromMUPET_Callback.m tested `FileName` before it existed, so every MUPET import stopped with an error. ImportFromSonicVisualizer_Callback.m ignored the folder chosen in the save dialog and joined the detection folder and file name without a separator, so the file landed outside both. MUPET, Sonic Visualizer and Raven did not handle Cancel (error, or a progress bar that stays open).
   - Solution: Cancel is checked after every dialog; Sonic Visualizer saves with fullfile(PathName, FileName). Box values and units are unchanged.
